@@ -1,0 +1,87 @@
+USE sales;
+SELECT * FROM customers LIMIT 10;
+
+SELECT * FROM sales.transactions;
+
+SELECT distinct currency FROM transactions;
+
+SELECT COUNT(*) FROM transactions;
+
+SELECT * FROM sales.transactions WHERE  market_code ='Mark001';
+
+SELECT SUM(transactions.sales_amount) FROM sales.transactions WHERE  market_code ='Mark001';
+
+SELECT distinct product_code FROM transactions WHERE market_code ='Mark001';
+
+SELECT * FROM transactions WHERE currency = 'USD';
+ 
+SELECT transactions.*, date.year  FROM transactions 
+INNER JOIN  date ON transactions.order_date = date.date WHERE date.year = 2020;
+
+SELECT SUM(transactions.sales_amount), date.year  FROM transactions 
+INNER JOIN  date ON transactions.order_date = date.date WHERE date.year = 2018;
+
+SELECT transactions.sales_amount, date.* FROM transactions 
+INNER JOIN  date ON transactions.order_date = date.date 
+WHERE date.year = 2020
+AND date.month_name ='February';
+
+SELECT SUM(transactions.sales_amount) FROM transactions 
+INNER JOIN  date ON transactions.order_date = date.date 
+WHERE date.year = 2020
+AND date.month_name ='February';
+
+SELECT SUM(transactions.sales_amount) FROM transactions 
+INNER JOIN  date ON transactions.order_date = date.date 
+WHERE date.year = 2020
+AND transactions.market_code = 'Mark001';
+
+SELECT SUM(transactions.sales_amount) FROM transactions 
+INNER JOIN  date ON transactions.order_date = date.date 
+WHERE date.year = 2020
+AND transactions.market_code = 'Mark008';
+
+
+
+USE sales;
+SELECT * FROM sales;
+
+
+
+
+
+SHOW VARIABLES LIKE "secure_file_priv";
+
+SELECT * FROM transactions
+INTO OUTFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/transactions.csv'
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n';
+
+SELECT * FROM customers
+INTO OUTFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/customers.csv'
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n';
+
+SELECT * FROM date
+INTO OUTFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/date.csv'
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n';
+
+SELECT * FROM markets
+INTO OUTFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/markets.csv'
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n';
+
+SELECT * FROM products
+INTO OUTFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/products.csv'
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n';
+
+SELECT * FROM markets;
+
+
